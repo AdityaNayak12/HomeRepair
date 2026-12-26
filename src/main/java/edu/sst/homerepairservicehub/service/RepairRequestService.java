@@ -6,6 +6,7 @@ import edu.sst.homerepairservicehub.dto.RepairRequestReplaceRequest;
 import edu.sst.homerepairservicehub.dto.RepairRequestResponse;
 import edu.sst.homerepairservicehub.entity.CustomerProfile;
 import edu.sst.homerepairservicehub.entity.RepairRequest;
+import edu.sst.homerepairservicehub.exception.InvalidRequestException;
 import edu.sst.homerepairservicehub.repository.CustomerProfileRepository;
 import edu.sst.homerepairservicehub.repository.RepairRequestRepository;
 import java.util.Collection;
@@ -78,17 +79,29 @@ public class RepairRequestService {
 	public RepairRequestResponse patch(Long id, RepairRequestPatchRequest request) {
 		RepairRequest listing = getOrThrow(id);
 
-		if (request.title() != null) {
-			listing.setTitle(requireNonBlank(request.title(), "title"));
+		if (request.isTitleProvided()) {
+			if (request.getTitle() == null) {
+				throw new InvalidRequestException("title must not be null");
+			}
+			listing.setTitle(requireNonBlank(request.getTitle(), "title"));
 		}
-		if (request.description() != null) {
-			listing.setDescription(requireNonBlank(request.description(), "description"));
+		if (request.isDescriptionProvided()) {
+			if (request.getDescription() == null) {
+				throw new InvalidRequestException("description must not be null");
+			}
+			listing.setDescription(requireNonBlank(request.getDescription(), "description"));
 		}
-		if (request.tags() != null) {
-			listing.setTags(normalizeTags(request.tags()));
+		if (request.isTagsProvided()) {
+			if (request.getTags() == null) {
+				throw new InvalidRequestException("tags must not be null");
+			}
+			listing.setTags(normalizeTags(request.getTags()));
 		}
-		if (request.ownerId() != null) {
-			listing.setOwner(getOwnerOrThrow(request.ownerId()));
+		if (request.isOwnerIdProvided()) {
+			if (request.getOwnerId() == null) {
+				throw new InvalidRequestException("ownerId must not be null");
+			}
+			listing.setOwner(getOwnerOrThrow(request.getOwnerId()));
 		}
 
 		return toResponse(repairRequestRepository.save(listing));

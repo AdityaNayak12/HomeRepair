@@ -84,12 +84,22 @@ class HomeRepairApiIntegrationTests {
 					"""))
 			.andExpect(status().isConflict());
 
-		// PATCH updates only supplied field; explicit null preserves existing value
+		// PATCH rejects explicit null with 400
 		mockMvc.perform(patch("/api/profiles/{id}", id)
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("""
 					{
 						"name": null,
+						"description": "Updated North District"
+					}
+					"""))
+			.andExpect(status().isBadRequest());
+
+		// PATCH updates only supplied field; omitted fields remain unchanged
+		mockMvc.perform(patch("/api/profiles/{id}", id)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+					{
 						"description": "Updated North District"
 					}
 					"""))
@@ -223,13 +233,23 @@ class HomeRepairApiIntegrationTests {
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$", hasSize(0)));
 
-		// PATCH updates only title; explicit null preserves description, tags, ownerId
+		// PATCH rejects explicit null with 400
 		mockMvc.perform(patch("/api/listings/{id}", listingId)
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("""
 					{
 						"title": "Leaking kitchen sink tap",
 						"description": null
+					}
+					"""))
+			.andExpect(status().isBadRequest());
+
+		// PATCH updates only title; omitted fields remain unchanged
+		mockMvc.perform(patch("/api/listings/{id}", listingId)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+					{
+						"title": "Leaking kitchen sink tap"
 					}
 					"""))
 			.andExpect(status().isOk())

@@ -5,6 +5,7 @@ import edu.sst.homerepairservicehub.dto.CustomerProfilePatchRequest;
 import edu.sst.homerepairservicehub.dto.CustomerProfileReplaceRequest;
 import edu.sst.homerepairservicehub.dto.CustomerProfileResponse;
 import edu.sst.homerepairservicehub.entity.CustomerProfile;
+import edu.sst.homerepairservicehub.exception.InvalidRequestException;
 import edu.sst.homerepairservicehub.repository.CustomerProfileRepository;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -76,19 +77,31 @@ public class CustomerProfileService {
 	public CustomerProfileResponse patch(Long id, CustomerProfilePatchRequest request) {
 		CustomerProfile profile = getOrThrow(id);
 
-		if (request.name() != null) {
-			profile.setName(requireNonBlank(request.name(), "name"));
+		if (request.isNameProvided()) {
+			if (request.getName() == null) {
+				throw new InvalidRequestException("name must not be null");
+			}
+			profile.setName(requireNonBlank(request.getName(), "name"));
 		}
-		if (request.email() != null) {
-			String email = requireNonBlank(request.email(), "email");
+		if (request.isEmailProvided()) {
+			if (request.getEmail() == null) {
+				throw new InvalidRequestException("email must not be null");
+			}
+			String email = requireNonBlank(request.getEmail(), "email");
 			ensureEmailAvailable(email, id);
 			profile.setEmail(email);
 		}
-		if (request.description() != null) {
-			profile.setDescription(requireNonBlank(request.description(), "description"));
+		if (request.isDescriptionProvided()) {
+			if (request.getDescription() == null) {
+				throw new InvalidRequestException("description must not be null");
+			}
+			profile.setDescription(requireNonBlank(request.getDescription(), "description"));
 		}
-		if (request.tags() != null) {
-			profile.setTags(normalizeTags(request.tags()));
+		if (request.isTagsProvided()) {
+			if (request.getTags() == null) {
+				throw new InvalidRequestException("tags must not be null");
+			}
+			profile.setTags(normalizeTags(request.getTags()));
 		}
 
 		return toResponse(saveHandlingConflict(profile, profile.getEmail()));
