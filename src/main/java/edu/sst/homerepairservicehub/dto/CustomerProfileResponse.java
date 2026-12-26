@@ -1,4 +1,4 @@
-package edu.sst.homerepairservicehub.dto.customerprofile;
+package edu.sst.homerepairservicehub.dto;
 
 import java.util.List;
 

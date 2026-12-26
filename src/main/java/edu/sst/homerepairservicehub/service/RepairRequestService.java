@@ -1,9 +1,9 @@
 package edu.sst.homerepairservicehub.service;
 
-import edu.sst.homerepairservicehub.dto.repairrequest.RepairRequestCreateRequest;
-import edu.sst.homerepairservicehub.dto.repairrequest.RepairRequestPatchRequest;
-import edu.sst.homerepairservicehub.dto.repairrequest.RepairRequestReplaceRequest;
-import edu.sst.homerepairservicehub.dto.repairrequest.RepairRequestResponse;
+import edu.sst.homerepairservicehub.dto.RepairRequestCreateRequest;
+import edu.sst.homerepairservicehub.dto.RepairRequestPatchRequest;
+import edu.sst.homerepairservicehub.dto.RepairRequestReplaceRequest;
+import edu.sst.homerepairservicehub.dto.RepairRequestResponse;
 import edu.sst.homerepairservicehub.entity.CustomerProfile;
 import edu.sst.homerepairservicehub.entity.RepairRequest;
 import edu.sst.homerepairservicehub.repository.CustomerProfileRepository;

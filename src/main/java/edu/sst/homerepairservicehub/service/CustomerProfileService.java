@@ -1,9 +1,9 @@
 package edu.sst.homerepairservicehub.service;
 
-import edu.sst.homerepairservicehub.dto.customerprofile.CustomerProfileCreateRequest;
-import edu.sst.homerepairservicehub.dto.customerprofile.CustomerProfilePatchRequest;
-import edu.sst.homerepairservicehub.dto.customerprofile.CustomerProfileReplaceRequest;
-import edu.sst.homerepairservicehub.dto.customerprofile.CustomerProfileResponse;
+import edu.sst.homerepairservicehub.dto.CustomerProfileCreateRequest;
+import edu.sst.homerepairservicehub.dto.CustomerProfilePatchRequest;
+import edu.sst.homerepairservicehub.dto.CustomerProfileReplaceRequest;
+import edu.sst.homerepairservicehub.dto.CustomerProfileResponse;
 import edu.sst.homerepairservicehub.entity.CustomerProfile;
 import edu.sst.homerepairservicehub.repository.CustomerProfileRepository;
 import java.util.Collection;
